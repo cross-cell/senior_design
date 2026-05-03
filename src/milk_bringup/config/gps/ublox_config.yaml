@@ -1,0 +1,112 @@
+### Navsat Transform Node Configuration
+### Converts GPS lat/lon to local UTM odometry for three-sensor fusion
+### Required for proper GPS integration with EKF global node
+
+# GPS configuration
+gps_node:
+  ros__parameters:
+    # Frame ID for GPS data
+    frame_id: "base_link"
+    
+    # Publication frequency
+    publish_rate: 10
+
+# Navsat Transform - GPS to odometry conversion
+navsat_transform_node:
+  ros__parameters:
+    # Processing frequency (Hz)
+    frequency: 30.0
+    
+    # Delay for synchronized processing (seconds)
+    delay: 3.0
+    
+    # ============================================
+    # Local Magnetic Declination
+    # ============================================
+    # GET YOUR LOCAL VALUE FROM:
+    # https://www.ngdc.noaa.gov/geomag-web/
+    # 
+    # Common values (in radians):
+    # USA East Coast: -0.1745 (-10°)
+    # USA West Coast: 0.1921 (+11°)
+    # Europe: 0.0175 (+1°)
+    # Asia: varies widely
+    # Australia: ~0.35-0.45
+    #
+    # For now set to 0.0 (no declination correction)
+    # Update based on your testing location!
+    magnetic_declination_radians: 0.0
+    
+    # IMU heading offset correction (radians)
+    # Set to 0.0 unless IMU is not aligned with robot forward direction
+    yaw_offset: 0.0
+    
+    # ============================================
+    # UTM Transform Broadcasting
+    # ============================================
+    # Broadcast the UTM transform for visualization and navigation
+    broadcast_utm_transform: true
+    broadcast_utm_transform_as_parent_frame: false
+    
+    # ============================================
+    # Filtered GPS Output
+    # ============================================
+    # Publish GPS data converted to odometry format
+    # This data is consumed by ekf_global_node as pose0 (/odometry/gps)
+    publish_filtered_gps: true
+    
+    # ============================================
+    # Manual Datum Configuration
+    # ============================================
+    # Set this to true and update datum below if you want to override
+    # the initial GPS position with a known reference point
+    use_manual_datum: false
+    
+    # Manual reference point (lat, lon, altitude in meters)
+    # Only used if use_manual_datum is true
+    # Example: datum: [40.12345, -74.56789, 10.0]
+    # datum: [0.0, 0.0, 0.0]
+    
+    # ============================================
+    # GPS Datum Handling
+    # ============================================
+    # Wait for GPS fix before computing transform
+    # Set to true if you want to ensure GPS is locked before publishing
+    wait_for_datum: true
+    
+    # Allow manual setting of datum via service call
+    allow_datum_service: true
+
+# GPS filtering node (optional - improves GPS accuracy)
+ublox_gps_node:
+  ros__parameters:
+    # Device port
+    port: /dev/ttyACM0
+    baudrate: 460800
+    
+    # Frame ID for GPS messages
+    frame_id: "gps"
+    
+    # Enable RAW GNSS measurements
+    enable_raw: true
+    
+    # Enable RTCM corrections (if using RTK)
+    enable_rtcm: false
+    
+    # Enable NAV messages
+    enable_nav: true
+    
+    # Measurement rate (Hz) - U-Blox ZED-F9P supports up to 25Hz
+    meas_rate: 100  # milliseconds between measurements
+    nav_rate: 1     # measurement ratio
+    
+    # Dynamic model: 0=portable, 2=stationary, 3=pedestrian, 4=automotive, 5=sea, 6=airborne
+    dynamic_model: 4  # automotive (Pioneer is a ground vehicle)
+    
+    # Enable survey-in mode for RTK (if using RTK)
+    enable_survey_in: false
+    survey_in_min_dur: 60  # seconds
+    survey_in_acc_limit: 50000  # cm (5 meters)
+    
+    # Enable correction input
+    enable_correction_input: false

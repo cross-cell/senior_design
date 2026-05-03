@@ -1,0 +1,41 @@
+p2os:
+  ros__parameters:
+    # Serial port configuration
+    port: /dev/pioneer
+
+    # Mock hardware mode (set to true for testing without real hardware)
+    mock_hardware: false
+
+    # TCP configuration (if using ethernet-serial bridge)
+    use_tcp: false
+    tcp_remote_host: "192.168.0.60"
+    tcp_remote_port: 8101
+
+    # Robot parameters
+    desired_freq: 10
+
+    # Motor parameters
+    motor_max_speed: 500
+    motor_max_turnspeed: 100
+    motor_max_trans_accel: 200
+    motor_max_trans_decel: 200
+    motor_max_rot_accel: 100
+    motor_max_rot_decel: 100
+
+    # PID parameters
+    rot_kp: 10
+    rot_kv: 5
+    rot_ki: 0
+    trans_kp: 10
+    trans_kv: 5
+    trans_ki: 0
+
+    # Bumper stall
+    bumpstall: -1
+
+    # Sonar
+    use_sonar: true
+
+    # Frame IDs
+    odom_frame_id: "odom"
+    base_link_frame_id: "base_link"

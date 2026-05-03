@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>milk_bringup</name>
+  <version>0.0.1</version>
+  <description>Bringup for Hokuyo Lidar with static TF.</description>
+  <maintainer email="nuc10@todo.todo">nuc10</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- ament_python 构建工具依赖 -->
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <!-- 运行时依赖（launch 框架与各节点） -->
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>urg_node2</exec_depend>
+  <exec_depend>kinect_ros2</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>image_tools</exec_depend>
+
+  <!-- 测试依赖（可留） -->
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
+
+

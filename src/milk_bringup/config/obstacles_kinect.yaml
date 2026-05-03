@@ -1,0 +1,23 @@
+lidar_detection_tracking:
+  ros__parameters:
+    # 预处理（Kinect 短距、密集点云的起步值）
+    voxel_grid_size: 0.07
+
+    # ROI（按你的相机安装高度微调 z）
+    roi_min_x: 0.0
+    roi_max_x: 6.0
+    roi_min_y: -2.0
+    roi_max_y: 2.0
+    roi_min_z: -0.2
+    roi_max_z: 2.0
+
+    # 地面分割 & 欧式聚类
+    ground_threshold: 0.05
+    cluster_threshold: 0.20
+    cluster_min_size: 30
+    cluster_max_size: 20000
+
+    # 3D 盒与跟踪
+    use_pca_box: true
+    use_tracking: true
+    iou_threshold: 0.30

@@ -1,0 +1,12 @@
+build/
+install/
+log/
+.cache/
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+*.pyo
+*.bag
+*.db3
+*.log

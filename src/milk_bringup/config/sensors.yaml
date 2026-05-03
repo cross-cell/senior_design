@@ -1,0 +1,42 @@
+### Sensor Configuration for milk_dragon robot
+### This file contains all sensor-related parameters including serial ports
+
+# ============================================
+# Serial Port Configuration
+# ============================================
+
+# IMU (WitMotion)
+imu:
+  port: /dev/ttyUSB0
+  baud_rate: 115200
+  update_rate: 50.0
+  frame_id: base_link
+
+# Pioneer 3DX Odometry
+p2os:
+  port: /dev/ttyUSB1
+  mock_hardware: false
+
+# GPS (u-blox ZED-F9P) - for future use
+gps:
+  port: /dev/ttyACM0
+  device: /dev/ttyACM0
+  frame_id: gps
+  rate: 4
+
+# ============================================
+# Sensor Enable/Disable Flags
+# ============================================
+
+sensors:
+  imu_enabled: true
+  p2os_enabled: true
+  gps_enabled: false
+
+# ============================================
+# Robot Localization Configuration
+# ============================================
+
+ekf:
+  local_enabled: true
+  global_enabled: false

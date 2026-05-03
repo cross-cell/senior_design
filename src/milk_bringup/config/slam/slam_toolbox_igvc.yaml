@@ -1,0 +1,114 @@
+# SLAM Toolbox Configuration - IGVC Competition Optimized
+# Optimized for outdoor competition environment with conservative loop closure
+# Use this for real IGVC courses
+
+slam_toolbox:
+  ros__parameters:
+    # General parameters
+    use_sim_time: false
+    
+    # TF frames
+    map_frame: map
+    odom_frame: odom
+    base_frame: base_link
+    scan_topic: "/scan"
+    mode: mapping  # Switch to "localization" once map is created
+    
+    # Resolution and size
+    resolution: 0.05  # meters per pixel (50mm) - balance between detail and performance
+    map_start_x: 0.0
+    map_start_y: 0.0
+    
+    # Scan processing
+    max_beams_to_process: 500  # Process all beams for accuracy
+    throttle_scans: 1  # Don't skip scans
+    transform_publish_period: 0.02  # 50 Hz TF updates
+    map_update_interval: 5.0  # Update map every 5 seconds
+    
+    # Serialization
+    serialization_format_version: 1.0
+    map_file_name: "/tmp/igvc_map"
+    
+    # IGVC-specific: Scan matching optimization
+    # ============================================
+    use_scan_matching: true
+    use_loop_closure: true
+    
+    # Conservative loop closure for outdoor IGVC courses
+    # Avoid false loop closures that can corrupt the map
+    loop_search_max_linear_distance: 6.0      # Increased for larger outdoor courses
+    loop_search_max_angle: 0.785              # ~45 degrees
+    loop_match_min_chain_size: 15             # Require longer chains (more conservative)
+    loop_match_max_variance_coeff: 2.0        # Stricter variance requirement
+    loop_match_min_response_fine: 0.15        # Higher threshold
+    loop_match_min_response_coarse: 0.95      # Much stricter coarse match
+    
+    # Correlative scan matching (main odometry correction)
+    use_response_expansion: true
+    correlation_search_space_dimension: 0.5
+    correlation_search_space_smearing: 0.03
+    correlation_search_space_dilation: 1.0
+    
+    # Scan matcher - tuned for outdoor environments
+    distance_variance_penalty: 0.4            # Lower penalty for distance errors
+    angle_variance_penalty: 0.9               # Lower penalty for angle errors
+    fine_search_angle_offset: 0.00349
+    coarse_search_angle_offset: 0.349
+    coarse_angle_resolution: 0.0349
+    
+    # IGVC optimization: Matcher parameters
+    minimum_time_between_scans: 0.1           # Only match scans 100ms apart
+    transform_publish_period: 0.02            # Publish TF at 50 Hz
+    
+    # Local map size (critical for outdoor courses)
+    local_map_size: 30.0                      # 30m x 30m local map
+    
+    # Processor parameters for real-time performance
+    use_scan_bagging: false                   # Don't bag scans - process in real-time
+    scan_buffer_size: 10                      # Keep 10 scans in buffer
+    
+    # Matcher search parameters
+    search_grid_size: 0.05                    # Same as map resolution
+    max_variation_x: 0.5
+    max_variation_y: 0.5
+    max_variation_theta: 0.785
+    
+    # Range data parameters
+    minimum_distance_penalty: 0.00            # No minimum distance penalty
+    minimum_angle_penalty: 0.00               # No minimum angle penalty
+    
+    # Optimization parameters for IGVC outdoor courses
+    do_loop_closure: true
+    do_scan_matching: true
+    number_of_threads: 4                      # Use multi-threading for speed
+    
+    # Aggressive scan correction for outdoor IGVC
+    use_chi_limit: true
+    chi_variance_gain: 3.0                    # Chi-squared distribution gain
+    
+    # Parameters for real IGVC courses with GPS correction
+    enable_interactive_mode: true             # Allow map editing if needed
+    interactive_mode_timeout: 30.0            # 30 second timeout
+    
+    # Map storage (for competition runs)
+    serialization_filename: "/tmp/igvc_map.posegraph"
+    map_start_pose_x: 0.0
+    map_start_pose_y: 0.0
+    map_start_pose_theta: 0.0
+    
+    # Performance tuning
+    link_match_min_response: 0.0001           # Accept marginal link matches
+    link_scan_maximize_response: true         # Try to maximize match response
+    loop_match_minimum_chain_size: 10
+    
+    # Karto scan matcher parameters (conservative for IGVC)
+    minimum_travel_heading_delta: 5.0         # Degrees
+    minimum_travel_distance: 0.1              # Meters
+    use_response_expansion: true
+
+# Note: For IGVC 2026 Competition
+# 1. Start with mapping mode to create the course map
+# 2. Once map is created, switch to localization mode
+# 3. Use ekf_global to fuse GPS for global correction
+# 4. Monitor /map topic for corruption or drift
+# 5. If map gets corrupted, increase loop_match_min_response_coarse

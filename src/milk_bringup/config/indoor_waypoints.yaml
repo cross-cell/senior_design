@@ -1,0 +1,21 @@
+# 室内航点 (map 坐标系)
+# x, y 是相对于机器人启动位置的坐标 (米)
+# yaw 是朝向角 (弧度, 0=前方, 1.57=左转90度)
+#
+# 获取坐标方法: 在 RViz 里把鼠标放在目标位置，
+# 看左下角的坐标，或者用 Publish Point 工具点击
+ 
+waypoints: 
+  - x: 6.91
+    y: -2.13
+    yaw: 0.0
+    name: "point_2"
+ 
+  - x: 6.91
+    y: 0.61
+    yaw: 0.0
+    name: "point_back"
+ 
+ 
+# return_to_start=True 时，走完这些航点后自动回 (0,0)
+ 
